@@ -1,0 +1,23 @@
+# 운영(EC2 + RDS) 설정
+# 비밀번호와 JWT 키는 이 파일에 쓰지 않고, EC2에서 실행할 때 환경변수로 전달합니다.
+server:
+  address: 0.0.0.0 # EC2 바깥(프론트)에서 들어오는 요청도 받습니다
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:mysql://${DB_HOST}:3306/umc_movie # DB_HOST = RDS 엔드포인트
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate # 운영 데이터는 앱 시작 시 자동 변경하지 않습니다 (create, update, create-drop 금지)
+
+logging:
+  level:
+    org.hibernate.SQL: info # 운영 로그에는 SQL을 매번 찍지 않습니다
+
+cors:
+  # 쉼표로 여러 개를 줄 수 있습니다. 값을 주지 않으면 로컬 프론트 주소만 허용합니다.
+  allowed-origins: ${FRONTEND_ORIGIN:http://localhost:5173}

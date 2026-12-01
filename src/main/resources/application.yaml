@@ -1,25 +1,21 @@
+# 모든 환경이 함께 쓰는 공통 설정입니다.
+# 환경마다 달라지는 DB 주소, 로그, 허용할 Origin은 application-local.yaml / application-prod.yaml에 나눠 둡니다.
 spring:
   application:
     name: movie
 
+  profiles:
+    # SPRING_PROFILES_ACTIVE를 따로 주지 않으면 local로 실행합니다. (IntelliJ 실행 설정은 그대로 둬도 됩니다)
+    default: local
+
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: ${DB_URL}
-    username: ${DB_USER}
-    password: ${DB_PW}
 
   jpa:
     hibernate:
-      ddl-auto: validate
+      ddl-auto: validate # 어느 환경에서도 앱이 테이블을 만들거나 지우지 않고, 엔티티와 스키마가 맞는지만 검사합니다
     open-in-view: false
-    properties:
-      hibernate:
-        format_sql: true
-
-logging:
-  level:
-    org.hibernate.SQL: debug
 
 jwt:
-  secret: ${JWT_SECRET} # 서명에 쓸 비밀키 (32바이트 이상). 코드에 직접 쓰지 않습니다
-  access-expiration: ${JWT_ACCESS_EXPIRATION} # 토큰 유효시간(초)
+  secret: ${JWT_SECRET} # 서명용 비밀 키(32바이트 이상). 코드에 직접 쓰지 않습니다
+  access-expiration: ${JWT_ACCESS_EXPIRATION:3600} # 토큰 유효시간(초). 값을 주지 않으면 1시간
