@@ -35,3 +35,8 @@ out/
 
 ### VS Code ###
 .vscode/
+
+### 배포 비밀 값 (Git에 올리지 않음) ###
+*.pem
+.env
+.env.*

@@ -3,6 +3,7 @@ package com.umc.movie.config;
 import com.umc.movie.interceptor.AuthInterceptor;
 import com.umc.movie.resolver.LoginMemberArgumentResolver;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.method.support.HandlerMethodArgumentResolver;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
@@ -18,10 +19,15 @@ public class WebConfig implements WebMvcConfigurer {
     private final AuthInterceptor authInterceptor;
     private final LoginMemberArgumentResolver loginMemberArgumentResolver;
 
+    // 허용할 프론트 Origin은 환경마다 다르므로 코드가 아니라 설정(application-{profile}.yaml)에서 읽습니다.
+    // 운영에서는 FRONTEND_ORIGIN 환경변수로 바꿀 수 있고, 쉼표로 여러 개를 줄 수 있습니다.
+    @Value("${cors.allowed-origins:http://localhost:5173}")
+    private String[] allowedOrigins;
+
     @Override
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/**") // 모든 경로에 대해
-                .allowedOrigins("http://localhost:5173") // 이 출처에서 오는 요청만 허용
+                .allowedOrigins(allowedOrigins) // 설정에 적힌 출처에서 오는 요청만 허용
                 .allowedMethods("GET", "POST", "PATCH", "DELETE", "OPTIONS")
                 .allowedHeaders("*");
     }
